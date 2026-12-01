@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-01
+### Added
+- Export structure only for the Postmark e-mail log (`postmark_log`), which holds recipients and subjects
+
 ## [1.1.1] - 2026-11-19
 ### Added
 - Export structure only for Gravity Forms draft submissions (`gf_draft_submissions`), the partial entries saved with "Save and Continue"

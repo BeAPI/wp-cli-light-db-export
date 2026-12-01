@@ -38,6 +38,9 @@ class WP_CLI_DB_Light_Export extends WP_CLI_DB_Light_Export_Base {
 		// WP Mail Logging
 		'wpml_mails',
 
+		// Postmark
+		'postmark_log',
+
 		// Broken Link Checkers
 		'blc_linkdata',
 		'blc_postdata',

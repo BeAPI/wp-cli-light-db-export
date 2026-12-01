@@ -20,6 +20,7 @@ By default, it exports the structure but not the rows of these tables (matched a
 * GravityForms: entries, form views and draft submissions (`gf_entry*`, `gf_form_view`, `gf_draft_submissions`)
 * Log HTTP requests
 * Matomo
+* Postmark: e-mail log (`postmark_log`)
 * Redirection: logs and 404s
 * Relevanssi: logs
 * SearchWP 3.x & 4.x: logs and index

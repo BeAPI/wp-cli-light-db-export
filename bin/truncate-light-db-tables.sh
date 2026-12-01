@@ -65,6 +65,7 @@ DEFAULT_FILTERS=(
 	lhr_log
 	wml_entries
 	wpml_mails
+	postmark_log
 	blc_linkdata blc_postdata blc_instances blc_links blc_synch blc_filters
 	stream stream_meta
 	audit_trail
