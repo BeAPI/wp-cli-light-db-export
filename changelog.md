@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ## [Unreleased]
+### Added
+- Export structure only for Complianz data requests (`cmplz_dnsmpd`, premium "Do not sell my personal data" / data request form), which hold names and e-mails
+- Export structure only for Sugar Calendar ticketing (`sc_attendees`, `sc_orders`, `sc_tickets`), which hold attendee and buyer names, e-mails and payment information
 
 ## [1.1.2] - 2026-12-01
 ### Added

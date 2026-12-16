@@ -78,6 +78,8 @@ class WP_CLI_DB_Light_Export extends WP_CLI_DB_Light_Export_Base {
 
 		// Complianz
 		'cmplz_statistics',
+		// Data requests ("Do not sell my personal data" form, premium): name and e-mail
+		'cmplz_dnsmpd',
 
 		// FacetWP
 		'facetwp_cache',
@@ -181,6 +183,11 @@ class WP_CLI_DB_Light_Export extends WP_CLI_DB_Light_Export_Base {
 		// Simple History
 		'simple_history_contexts',
 		'simple_history',
+
+		// Sugar Calendar ticketing: attendees, orders and tickets (names, e-mails, payment info)
+		'sc_attendees',
+		'sc_orders',
+		'sc_tickets',
 	];
 
 	/**
