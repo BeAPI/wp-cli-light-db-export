@@ -99,7 +99,7 @@ DEFAULT_FILTERS=(
 	woocommerce_sessions
 	bea_s_
 	simple_history simple_history_contexts
-	sc_attendees sc_orders sc_tickets
+	_sc_attendees _sc_orders _sc_tickets
 )
 
 FILTERS=( "${DEFAULT_FILTERS[@]}" )

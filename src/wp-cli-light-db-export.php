@@ -185,9 +185,10 @@ class WP_CLI_DB_Light_Export extends WP_CLI_DB_Light_Export_Base {
 		'simple_history',
 
 		// Sugar Calendar ticketing: attendees, orders and tickets (names, e-mails, payment info)
-		'sc_attendees',
-		'sc_orders',
-		'sc_tickets',
+		// Leading underscore so that unrelated tables (misc_orders, psmsc_tickets) do not match
+		'_sc_attendees',
+		'_sc_orders',
+		'_sc_tickets',
 	];
 
 	/**
