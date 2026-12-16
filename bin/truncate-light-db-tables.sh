@@ -73,7 +73,7 @@ DEFAULT_FILTERS=(
 	cerber_acl cerber_blocks cerber_lab cerber_lab_ip cerber_qmem cerber_uss
 	ta_link_clicks_meta ta_link_clicks
 	cli_visitor_details cli_cookie_scan_url
-	cmplz_statistics
+	cmplz_statistics cmplz_dnsmpd
 	facetwp_cache facetwp_index
 	gf_entry gf_entry_meta gf_entry_notes gf_form_view gf_draft_submissions
 	frm_items frm_item_metas
@@ -99,6 +99,7 @@ DEFAULT_FILTERS=(
 	woocommerce_sessions
 	bea_s_
 	simple_history simple_history_contexts
+	_sc_attendees _sc_orders _sc_tickets
 )
 
 FILTERS=( "${DEFAULT_FILTERS[@]}" )
