@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ## [Unreleased]
+### Changed
+- Export the tables in batches when their names exceed 100 KB. Each batch is its own transaction, so the dump is a single consistent snapshot only when the data tables fit in one batch
+
+### Fixed
+- Export databases with a very long table list, such as large multisites: above about 128 KB on Linux, the export failed with `Argument list too long`
+- Stop with an explicit error when a part of the export fails
 
 ## [1.1.3] - 2026-12-16
 ### Added
