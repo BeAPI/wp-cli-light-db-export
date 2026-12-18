@@ -10,6 +10,13 @@ class WP_CLI_DB_Light_Export extends WP_CLI_DB_Light_Export_Base {
 	const MAX_TABLES_LENGTH = 100000;
 
 	/**
+	 * Whether a batch already wrote to the export file during this run.
+	 *
+	 * @var bool
+	 */
+	private $file_started = false;
+
+	/**
 	 * The tables that are commonly big or contained personal data
 	 *
 	 **/
@@ -269,12 +276,6 @@ class WP_CLI_DB_Light_Export extends WP_CLI_DB_Light_Export_Base {
 
 		WP_CLI::log( sprintf( "You are saving %d lines and %s of data", $total_of_lines, size_format( $total_size ) ) );
 
-		// Start from an empty file, every batch is then appended to it.
-		if ( false === file_put_contents( $file, '' ) ) {
-			$error = error_get_last();
-			WP_CLI::error( sprintf( "Cannot write to '%s': %s", $file, $error ? $error['message'] : 'unknown error' ) );
-		}
-
 		WP_CLI::log( sprintf( 'Export the %d no-data tables', count( $no_data_tables ) ) );
 		$this->export_tables( $no_data_tables, $file, '--no-data=true ' . $additional_params );
 
@@ -285,7 +286,7 @@ class WP_CLI_DB_Light_Export extends WP_CLI_DB_Light_Export_Base {
 		$this->export_tables( $view_names, $file, $additional_params );
 
 		if ( ! isset( $assoc_args['no-compress'] ) ) {
-			WP_CLI::launch( "gzip --force -9 $file", false, true );
+			WP_CLI::launch( 'gzip --force -9 ' . escapeshellarg( $file ), false, true );
 
 			$file .= '.gz';
 		}
@@ -294,7 +295,9 @@ class WP_CLI_DB_Light_Export extends WP_CLI_DB_Light_Export_Base {
 	}
 
 	/**
-	 * Append tables to the export file, in as many commands as needed. Stop with an error if one of them fails.
+	 * Write tables to the export file, in as many commands as needed. Stop with an error if one of them fails.
+	 *
+	 * The first batch of the run replaces any existing file, the next ones append to it.
 	 *
 	 * @param string[] $table_names
 	 * @param string   $file
@@ -306,9 +309,12 @@ class WP_CLI_DB_Light_Export extends WP_CLI_DB_Light_Export_Base {
 		$batches = $this->get_table_batches( $table_names );
 
 		foreach ( $batches as $index => $batch ) {
+			$redirect           = $this->file_started ? '>>' : '>';
+			$this->file_started = true;
+
 			// stderr goes to the captured stdout, the dump itself goes to the file.
 			$result = WP_CLI::runcommand(
-				sprintf( 'db export - --tables=%s %s 2>&1 >> %s', implode( ',', $batch ), $params, $file ),
+				sprintf( 'db export - --tables=%s %s 2>&1 %s %s', implode( ',', $batch ), $params, $redirect, escapeshellarg( $file ) ),
 				[
 					'return'     => 'all',
 					'exit_error' => false,
