@@ -77,7 +77,7 @@ With this command will export all the data from your database but no data from a
 
 ### Large multisites
 
-Linux limits the length of a command argument to 128 KB. When the table names exceed 100 KB, the export runs in several batches appended to the same file, and stops with an error if one of them fails.
+Linux limits the length of a command argument to 128 KB. When the table names exceed 100 KB, the export runs in several batches appended to the same file, and stops with an error if one of them fails. Views are exported last, after the tables they read.
 
 Each batch is its own transaction. When the data tables need more than one batch, rows written during the export can differ between batches: export from a quiet database, or a replica, if you need one consistent snapshot.
 

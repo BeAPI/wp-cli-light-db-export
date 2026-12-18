@@ -244,6 +244,10 @@ class WP_CLI_DB_Light_Export extends WP_CLI_DB_Light_Export_Base {
 		 */
 		$table_names = WP_CLI\Utils\wp_get_table_names( array(), array( 'all-tables' => true ) );
 
+		// Views are exported last: creating a view fails while a table it reads is not imported yet.
+		$view_names  = $wpdb->get_col( "SHOW FULL TABLES WHERE Table_type = 'VIEW'" );
+		$table_names = array_diff( $table_names, $view_names );
+
 		/**
 		 * Get the tables with no-data and normal tables
 		 */
@@ -266,9 +270,9 @@ class WP_CLI_DB_Light_Export extends WP_CLI_DB_Light_Export_Base {
 		WP_CLI::log( sprintf( "You are saving %d lines and %s of data", $total_of_lines, size_format( $total_size ) ) );
 
 		// Start from an empty file, every batch is then appended to it.
-		$result = WP_CLI::launch( ": > $file", false, true );
-		if ( 0 !== $result->return_code ) {
-			WP_CLI::error( sprintf( "Cannot write to '%s': %s", $file, trim( $result->stderr ) ) );
+		if ( false === file_put_contents( $file, '' ) ) {
+			$error = error_get_last();
+			WP_CLI::error( sprintf( "Cannot write to '%s': %s", $file, $error ? $error['message'] : 'unknown error' ) );
 		}
 
 		WP_CLI::log( sprintf( 'Export the %d no-data tables', count( $no_data_tables ) ) );
@@ -276,6 +280,9 @@ class WP_CLI_DB_Light_Export extends WP_CLI_DB_Light_Export_Base {
 
 		WP_CLI::log( sprintf( 'Export the %d data tables', count( $table_names ) ) );
 		$this->export_tables( $table_names, $file, $additional_params );
+
+		WP_CLI::log( sprintf( 'Export the %d views', count( $view_names ) ) );
+		$this->export_tables( $view_names, $file, $additional_params );
 
 		if ( ! isset( $assoc_args['no-compress'] ) ) {
 			WP_CLI::launch( "gzip --force -9 $file", false, true );
