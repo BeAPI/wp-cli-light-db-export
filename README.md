@@ -75,6 +75,12 @@ With this command will export all the data from your database but no data from a
 
 `--tables-to-filter` adds to the default list, it does not replace it. Each value matches every table whose name contains it: `posts` also matches `wp_2_posts` or `pmxi_posts`.
 
+### Large multisites
+
+Linux limits the length of a command argument to 128 KB. When the table names exceed 100 KB, the export runs in several batches appended to the same file, and stops with an error if one of them fails. Views are exported last, after the tables they read.
+
+Each batch is its own transaction. When the data tables need more than one batch, rows written during the export can differ between batches: export from a quiet database, or a replica, if you need one consistent snapshot.
+
 ### Truncate filtered tables (bash + `mysql` client)
 
 A separate helper script truncates—in place on the server—the tables that a light export would dump **without** row data, using only the `mysql` binary (no WP-CLI). Documentation: **[bin/README.md](bin/README.md)**.
