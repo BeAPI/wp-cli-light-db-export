@@ -339,8 +339,12 @@ class WP_CLI_DB_Light_Export extends WP_CLI_DB_Light_Export_Base {
 	 */
 	private function get_row_count( $database_name, $table_name ) {
 		global $wpdb;
-		$database_name = sanitize_key( $database_name );
-		$table_name    = sanitize_key( $table_name );
+		// Keep the original identifier alphabet, including uppercase letters.
+		// Skip unsupported names instead of counting a different table.
+		if ( ! preg_match( '/\A[A-Za-z0-9_-]+\z/', $database_name ) || ! preg_match( '/\A[A-Za-z0-9_-]+\z/', $table_name ) ) {
+			WP_CLI::warning( 'Skipping a row count for an unsupported database or table name. The total will be incomplete.' );
+			return 0;
+		}
 
 		return $wpdb->get_var( "SELECT count(*) FROM `{$database_name}`.`{$table_name}`" );
 	}
