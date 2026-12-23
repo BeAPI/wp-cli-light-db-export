@@ -339,8 +339,9 @@ class WP_CLI_DB_Light_Export extends WP_CLI_DB_Light_Export_Base {
 	 */
 	private function get_row_count( $database_name, $table_name ) {
 		global $wpdb;
-		$database_name = sanitize_key( $database_name );
-		$table_name    = sanitize_key( $table_name );
+		// Preserve case on case-sensitive servers and escape literal backticks.
+		$database_name = str_replace( '`', '``', $database_name );
+		$table_name    = str_replace( '`', '``', $table_name );
 
 		return $wpdb->get_var( "SELECT count(*) FROM `{$database_name}`.`{$table_name}`" );
 	}
